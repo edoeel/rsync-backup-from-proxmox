@@ -18,21 +18,20 @@ cd rsync-backup-from-proxmox
 
 ### 2. Configure the Script
 
-Edit `sync.sh` and set the following variables:
+Default values are in `config.default.sh`. To override them, create a `config.local.sh` file in the same directory, containing only the variables you want to change:
 
 ```bash
-# ⚙️ Configuration
-PROXMOX_USER="root"
-PROXMOX_HOST="192.168.1.2"
-REMOTE_BACKUP_PATH="/var/lib/vz/dump"
+PROXMOX_HOST="192.168.1.10"
 LOCAL_BACKUP_PATH="/path/to/your/local/backups"
 ```
+
+`config.local.sh` is ignored by git, so your personal settings are never committed.
 
 **Configuration Variables:**
 - `PROXMOX_USER`: User for the Proxmox server (usually `root`).
 - `PROXMOX_HOST`: IP address or hostname of the Proxmox server.
 - `REMOTE_BACKUP_PATH`: Path to the backup directory on the Proxmox server.
-- `LOCAL_BACKUP_PATH`: Path to the destination directory on your local machine.
+- `LOCAL_BACKUP_PATH`: Path to the destination directory on your local machine (default: `bkp/` in the repository directory, ignored by git).
 
 > [!NOTE]
 > The script automatically handles trailing slashes for `REMOTE_BACKUP_PATH` and `LOCAL_BACKUP_PATH`, so you don't need to worry about adding them.

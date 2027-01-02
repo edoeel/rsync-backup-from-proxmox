@@ -1,2 +1,5 @@
 # Local Proxmox backups
 /bkp/
+
+# Local configuration
+/config.local.sh

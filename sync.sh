@@ -1,10 +1,19 @@
 #!/bin/bash
 
-# ⚙️ Configuration
-PROXMOX_USER="root"
-PROXMOX_HOST="192.168.1.2"
-REMOTE_BACKUP_PATH="/var/lib/vz/dump"
-LOCAL_BACKUP_PATH="/Users/edoardo.mistretta/Documents/Proxmox"
+# ⚙️ Configuration: defaults, then optional local overrides
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+if ! source "$SCRIPT_DIR/config.default.sh"; then
+    echo "❌ ERROR: Failed to load config.default.sh. Exiting."
+    exit 1
+fi
+
+if [ -f "$SCRIPT_DIR/config.local.sh" ]; then
+    if ! source "$SCRIPT_DIR/config.local.sh"; then
+        echo "❌ ERROR: Failed to load config.local.sh. Exiting."
+        exit 1
+    fi
+fi
 
 ensure_trailing_slash() {
     local path="$1"
